@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Explorer - Enhanced</title>
+    <link rel="stylesheet" href="style.css">
+
+
+</head>
+<body> 
+    <!-- Starfield Background --> 
+    <div class="stars" id="stars"></div>
+    <!-- Enhanced Nebula Background -->
+<div class="nebula" id="nebula"></div>
+
+<div class="container">
+    <header>
+        <h1>🌌 Cosmic Explorer - Enhanced</h1>
+        <p>Explore our solar system and beyond! Click any celestial body to learn about it.</p>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+        <button class="tab-button active" data-tab="solar-system">Solar System</button>
+        <button class="tab-button" data-tab="educational">Educational Features</button>
+        <button class="tab-button" data-tab="expanded">Expanded Content</button>
+    </div>
+
+    <!-- Solar System Tab -->
+    <div class="tab-content active" id="solar-system-tab">
+        <div class="controls">
+            <div class="control-group">
+                <button id="toggleAnimations">⏸️ Pause Animations</button>
+                <button id="resetView">🔄 Reset View</button>
+                <button id="toggleStars">✨ Toggle Stars</button>
+            </div>
+            
+            <div class="control-group">
+                <label for="speedControl">Animation Speed:</label>
+                <input type="range" id="speedControl" min="0.1" max="2" step="0.1" value="1">
+                <span id="speedValue">1x</span>
+            </div>
+            
+            <div class="control-group">
+                <button id="zoomIn">🔍 Zoom In</button>
+                <button id="zoomOut">🔍 Zoom Out</button>
+                <button id="autoRotate">🔄 Auto Rotate</button>
+                <button id="toggleDwarfPlanets">🪐 Toggle Dwarf Planets</button>
+            </div>
+        </div>
+
+        <div class="solar-system-container">
+            <div class="solar-system" id="solarSystem">
+                <!-- Celestial bodies will be created by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Educational Features Tab -->
+    <div class="tab-content" id="educational-tab">
+        <div class="educational-features">
+            <div class="feature-section">
+                <h2>🧠 Planetary Quiz</h2>
+                <div class="quiz-container" id="quizContainer">
+                    <div class="quiz-question" id="quizQuestion">
+                        Test your knowledge about our solar system!
+                    </div>
+                    <div class="quiz-options" id="quizOptions">
+                        <!-- Options will be populated by JavaScript -->
+                    </div>
+                    <div class="quiz-result" id="quizResult"></div>
+                    <button class="quiz-button" id="nextQuestion">Start Quiz</button>
+                </div>
+            </div>
+
+            <div class="feature-section">
+                <h2>⚖️ Planetary Comparison</h2>
+                <div class="comparison-tool">
+                    <div class="comparison-controls">
+                        <select id="compareBody1">
+                            <option value="">Select first body</option>
+                        </select>
+                        <span class="vs-text">vs</span>
+                        <select id="compareBody2">
+                            <option value="">Select second body</option>
+                        </select>
+                        <button id="compareButton">Compare</button>
+                    </div>
+                    <div class="comparison-results" id="comparisonResults">
+                        Select two celestial bodies to compare them
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-section">
+                <h2>🕰️ Space Exploration Timeline</h2>
+                <div class="timeline">
+                    <div class="timeline-event">
+                        <div class="timeline-year">1957</div>
+                        <div class="timeline-content">
+                            <h3>Sputnik 1</h3>
+                            <p>First artificial satellite launched by Soviet Union</p>
+                        </div>
+                    </div>
+                    <div class="timeline-event">
+                        <div class="timeline-year">1961</div>
+                        <div class="timeline-content">
+                            <h3>First Human in Space</h3>
+                            <p>Yuri Gagarin becomes first human to orbit Earth</p>
+                        </div>
+                    </div>
+                    <div class="timeline-event">
+                        <div class="timeline-year">1969</div>
+                        <div class="timeline-content">
+                            <h3>Moon Landing</h3>
+                            <p>Apollo 11 lands on the Moon - "One small step..."</p>
+                        </div>
+                    </div>
+                    <div class="timeline-event">
+                        <div class="timeline-year">1990</div>
+                        <div class="timeline-content">
+                            <h3>Hubble Telescope</h3>
+                            <p>Hubble Space Telescope launched into orbit</p>
+                        </div>
+                    </div>
+                    <div class="timeline-event">
+                        <div class="timeline-year">2021</div>
+                        <div class="timeline-content">
+                            <h3>James Webb Telescope</h3>
+                            <p>Next-generation space telescope launched</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Expanded Content Tab -->
+    <div class="tab-content" id="expanded-tab">
+        <div class="expanded-content">
+            <div class="content-section">
+                <h2>🪐 Dwarf Planets</h2>
+                <div class="celestial-grid" id="dwarfPlanetsGrid">
+                    <!-- Dwarf planets will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>🌙 Major Moons</h2>
+                <div class="celestial-grid" id="moonsGrid">
+                    <!-- Moons will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>☄️ Comets & Asteroids</h2>
+                <div class="celestial-grid" id="cometsGrid">
+                    <!-- Comets and asteroids will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>🌟 Exoplanets</h2>
+                <div class="celestial-grid" id="exoplanetsGrid">
+                    <!-- Exoplanets will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Panel -->
+    <div class="info-panel" id="infoPanel">
+        <div class="info-content">
+            <button class="close-btn" id="closeBtn">✕</button>
+            <h2 id="celestialName">Celestial Body</h2>
+            <div class="celestial-facts">
+                <p><strong>Type:</strong> <span id="celestialType">-</span></p>
+                <p><strong>Diameter:</strong> <span id="celestialDiameter">-</span></p>
+                <p><strong>Distance from Sun:</strong> <span id="celestialDistance">-</span></p>
+                <p><strong>Orbital Period:</strong> <span id="celestialOrbit">-</span></p>
+                <p><strong>Fun Fact:</strong> <span id="celestialFact">-</span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced Tooltip -->
+<div class="tooltip" id="tooltip"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
